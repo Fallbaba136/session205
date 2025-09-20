@@ -20,34 +20,48 @@ def signe_produit(x, y):
 		return "negatif"
 	
 # Exercices: Nombres premiers jumeaux
-# Question
+# Question 3
 def est_premier(x):
+	if x > 2 and x % 2 == 0:
+		return False
+	if x == 2:
+		return True
+	
 	racine = math.sqrt(x)
-	if x > 1:
-		while racine > 2:
-			
-			result = x % (racine - 1)
-			
-			if X == 2:
-				break
-			if rst != 0 or result != 0:
-				return True
-			elif rst == 0 or result == 0:
+	conv = round(racine)
+	for i in range(conv):
+		if i > 1:
+			if x % (i + 1) == 0: 
 				return False
-			
-			for i in range(x):
-				if i != 0:
-					result = x % i
+	return True
+#Question 4
+
+
+
+
+
+
 
 def main():
-	valeur = 2
-	#nmr1 = int(input("Entrez le premier nombre: "))
-	#nmr2 = int(input("Entrez le deuxieme nombre: "))
-	#resultat = signe_produit(nmr1, nmr2)
-	#print("resultat scalaire: ", resultat)
-	#fall = est_positif(valeur)
-	#print("fall est elle positif : ", fall)
-
-	print(est_premier(valeur))
-
+	liste = []
+	dif = []
+	nombre = int(input("Saisissez un nombre positif : "))
+	if est_premier(nombre) == True:
+		print("Est premier")
+	else:	
+		print("Pas premier")
+	for n in range(nombre):
+		difference = nombre - n + 1
+		if difference < nombre and est_premier(difference) == True:
+			liste.append(difference)
+	print(" liste inferieur a 11 : ", liste)
+	for i in range(len(liste) - 1):
+		if liste[i] - liste[i+1] == 2:
+			dif.append(liste[i])
+			dif.append(liste[i+1])
+	print("les couple des jumeaux premier inferieurs à ", nombre, " sont : ")
+	for i in range(0, len(dif), 2):
+		print(f"({dif[i]}, {dif[i+1]})", end=" ")
+		
+	
 main()
